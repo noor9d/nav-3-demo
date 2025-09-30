@@ -2,6 +2,8 @@ package com.imagination.nav3demo.main.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
@@ -26,7 +28,9 @@ fun BasicNavigation(
     val backStack = mainViewModel.backStack
 
     NavDisplay(
-        modifier = modifier,
+        modifier = modifier.semantics{
+            testTagsAsResourceId = true
+        },
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
         entryDecorators = listOf(

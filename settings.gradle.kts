@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Nav3Demo"
 include(":app")
- 
+include(":benchmark")
